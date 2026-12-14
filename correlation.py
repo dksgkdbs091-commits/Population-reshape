@@ -50,14 +50,16 @@ for year, d in df.groupby("연도"):
                     textcoords="offset points", fontsize=8.5, color=TEXT)
 
 all_ = result.iloc[0]
-p_txt = "p < 0.001" if all_["피어슨 p값"] < 0.001 else f"p = {all_['피어슨 p값']:.3f}"
+def p_fmt(p):
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 xs = np.linspace(df[X].min(), df[X].max(), 100)
 ax.plot(xs, all_["회귀 기울기"] * xs + all_["회귀 절편"], color=SUB,
         linestyle="--", linewidth=1.5, zorder=2, label="회귀선(전체)")
 
 ax.text(0.98, 0.97,
-        f"피어슨 r = {all_['피어슨 r']:.3f}\n{p_txt}\n"
-        f"R² = {all_['결정계수 R²']:.3f}\nn = {all_['표본 수(n)']}",
+        f"피어슨 r = {all_['피어슨 r']:.3f} ({p_fmt(all_['피어슨 p값'])})\n"
+        f"스피어만 ρ = {all_['스피어만 ρ']:.3f} ({p_fmt(all_['스피어만 p값'])})\n"
+        f"R² = {all_['결정계수 R²']:.3f},  n = {all_['표본 수(n)']}",
         transform=ax.transAxes, ha="right", va="top", fontsize=9.5, color=TEXT,
         bbox=dict(boxstyle="round,pad=0.5", facecolor="white", edgecolor=GRID))
 
